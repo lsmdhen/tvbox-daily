@@ -136,11 +136,14 @@ def main():
     LIVE_WHITELIST = [
         {"name": "①zbds公网", "type": 1,
          "url": "https://live.zbds.top/tv/iptv4.m3u", "playerType": 1},
-        {"name": "②央视频", "type": 1,
+        {"name": "②Kimentanm", "type": 1,
+         "url": "https://ghproxy.net/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+         "playerType": 1},
+        {"name": "③央视频", "type": 1,
          "url": "https://mpimg.cn/down.php/caac7a6dae8f835257a11e7a11291bf2.txt", "playerType": 1},
-        {"name": "③CNTV", "type": 1,
+        {"name": "④CNTV", "type": 1,
          "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u", "playerType": 1},
-        {"name": "④中文台", "type": 1,
+        {"name": "⑤中文台", "type": 1,
          "url": "https://iptv-org.github.io/iptv/languages/zho.m3u", "playerType": 1},
     ]
     dropped = len(merged["lives"])
