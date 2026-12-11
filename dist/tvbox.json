@@ -20555,19 +20555,15 @@
  ],
  "lives": [
   {
+   "name": "IPv4直播-央卫",
+   "type": 0,
+   "url": "https://gcore.jsdelivr.net/gh/zhanghong1983/TVBOXZY@main/tv/live.txt",
+   "playerType": 1
+  },
+  {
    "name": "live",
    "type": 0,
    "url": "https://epg.pw/test_channels.m3u",
-   "playerType": 1,
-   "ua": "okhttp/3.8.1",
-   "timeout": 20,
-   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}",
-   "logo": "https://logo.wyfc.qzz.io/{name}.png"
-  },
-  {
-   "name": "ipv6",
-   "type": 0,
-   "url": "https://raw.githubusercontent.com/qist/tvbox/master/tvboxtv.txt",
    "playerType": 1,
    "ua": "okhttp/3.8.1",
    "timeout": 20,
@@ -20839,19 +20835,6 @@
    "logo": "https://live.fanmingming.com/tv/{name}.png"
   },
   {
-   "name": "IPV6①",
-   "type": 0,
-   "url": "https://ghp.ci/raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/m3u/ipv6.m3u",
-   "playerType": 1
-  },
-  {
-   "name": "IPV6②",
-   "type": 0,
-   "url": "https://ghp.ci/raw.githubusercontent.com/wwb521/live/refs/heads/main/tv.m3u",
-   "playerType": 1,
-   "logo": "https://live.fanmingming.com/tv/{name}.png"
-  },
-  {
    "name": "成人直播",
    "type": 0,
    "url": "https://raw.bgithub.xyz/wwb521/live/refs/heads/main/selive.txt",
@@ -20881,33 +20864,6 @@
    "name": "16万•MV",
    "type": 0,
    "url": "https://gh.tryxd.cn/raw.githubusercontent.com/lystv/short/main/影视/tvb/MTV.txt"
-  },
-  {
-   "name": "live.ipv6",
-   "type": 0,
-   "url": "https://catbox.n13.club/jk/live",
-   "playerType": 1,
-   "ua": "okhttp/3.15",
-   "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png"
-  },
-  {
-   "name": "live.ipv6.m3u",
-   "type": 0,
-   "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
-   "playerType": 1,
-   "ua": "okhttp/3.15",
-   "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png"
-  },
-  {
-   "name": "live.ipv6.local",
-   "type": 0,
-   "url": "https://catbox.n13.club/jk/lib/live.ipv6.txt",
-   "playerType": 1,
-   "ua": "okhttp/3.15",
-   "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png"
   },
   {
    "name": "live.fan",
@@ -21575,15 +21531,6 @@
    "name": "SAO0",
    "type": 0,
    "url": "https://raw.liucn.cc/box/libs/tv/tvlive.txt",
-   "playerType": 1,
-   "ua": "okhttp/3.15",
-   "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png"
-  },
-  {
-   "name": "IPV6",
-   "type": 0,
-   "url": "https://raw.liucn.cc/box/lib/tv/ipv6.m3u",
    "playerType": 1,
    "ua": "okhttp/3.15",
    "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
