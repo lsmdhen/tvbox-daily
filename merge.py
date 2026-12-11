@@ -132,35 +132,20 @@ def main():
     merged.setdefault("lives", [])
     merged.setdefault("parses", [])
 
-    # ---- 直播源处理：剔掉纯 IPv6 的（IPv4 宽带放不出来），补一条纯 IPv4 的 ----
-    def _ipv6_only(l):
-        u = str(l.get("url") or "").lower()
-        n = str(l.get("name") or "").lower()
-        return "tvboxtv" in u or "ipv6" in u or "ipv6" in n
-
-    _drop = [l for l in merged["lives"] if _ipv6_only(l)]
-    if _drop:
-        merged["lives"] = [l for l in merged["lives"] if not _ipv6_only(l)]
-        report.append(f"[直播] 剔除 {len(_drop)} 条纯 IPv6 源")
-
-    IPV4_LIVES = [
-        {"name": "直播源①公网zbds", "type": 1,
+    # ---- 直播源：只保留精选公网源（实测 zbds 可播），其余上游带的源一律丢弃 ----
+    LIVE_WHITELIST = [
+        {"name": "①zbds公网", "type": 1,
          "url": "https://live.zbds.top/tv/iptv4.m3u", "playerType": 1},
-        {"name": "直播源②央视频", "type": 1,
+        {"name": "②央视频", "type": 1,
          "url": "https://mpimg.cn/down.php/caac7a6dae8f835257a11e7a11291bf2.txt", "playerType": 1},
-        {"name": "直播源③CNTV", "type": 1,
+        {"name": "③CNTV", "type": 1,
          "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u", "playerType": 1},
-        {"name": "直播源④中文台", "type": 1,
+        {"name": "④中文台", "type": 1,
          "url": "https://iptv-org.github.io/iptv/languages/zho.m3u", "playerType": 1},
     ]
-    _keep = [l for l in merged["lives"]
-             if "zhanghong1983" not in str(l.get("url") or "")]
-    merged["lives"] = _keep
-    _have = {str(l.get("name")) for l in merged["lives"]}
-    for idx, l in enumerate(reversed(IPV4_LIVES)):
-        if l["name"] not in _have:
-            merged["lives"].insert(0, l)
-            report.append(f"[直播] 补入 IPv4 源: {l['name']}")
+    dropped = len(merged["lives"])
+    merged["lives"] = [dict(x) for x in LIVE_WHITELIST]
+    report.append(f"[直播] 上游 {dropped} 条源全部丢弃，只保留精选 {len(LIVE_WHITELIST)} 条")
 
     if args.probe:
         cand = [s for s in merged["sites"] if str(s.get("type")) == "1"]
