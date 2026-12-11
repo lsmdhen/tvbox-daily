@@ -132,6 +132,28 @@ def main():
     merged.setdefault("lives", [])
     merged.setdefault("parses", [])
 
+    # ---- 直播源处理：剔掉纯 IPv6 的（IPv4 宽带放不出来），补一条纯 IPv4 的 ----
+    def _ipv6_only(l):
+        u = str(l.get("url") or "").lower()
+        n = str(l.get("name") or "").lower()
+        return "tvboxtv" in u or "ipv6" in u or "ipv6" in n
+
+    _drop = [l for l in merged["lives"] if _ipv6_only(l)]
+    if _drop:
+        merged["lives"] = [l for l in merged["lives"] if not _ipv6_only(l)]
+        report.append(f"[直播] 剔除 {len(_drop)} 条纯 IPv6 源")
+
+    IPV4_LIVES = [
+        {"name": "IPv4直播-央卫", "type": 0,
+         "url": "https://gcore.jsdelivr.net/gh/zhanghong1983/TVBOXZY@main/tv/live.txt",
+         "playerType": 1},
+    ]
+    _have = {str(l.get("name")) for l in merged["lives"]}
+    for l in reversed(IPV4_LIVES):
+        if l["name"] not in _have:
+            merged["lives"].insert(0, l)
+            report.append(f"[直播] 补入 IPv4 源: {l['name']}")
+
     if args.probe:
         cand = [s for s in merged["sites"] if str(s.get("type")) == "1"]
         with ThreadPoolExecutor(max_workers=16) as ex:
