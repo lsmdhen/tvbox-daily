@@ -144,12 +144,20 @@ def main():
         report.append(f"[直播] 剔除 {len(_drop)} 条纯 IPv6 源")
 
     IPV4_LIVES = [
-        {"name": "IPv4直播-央卫", "type": 0,
-         "url": "https://gcore.jsdelivr.net/gh/zhanghong1983/TVBOXZY@main/tv/live.txt",
-         "playerType": 1},
+        {"name": "直播源①公网zbds", "type": 1,
+         "url": "https://live.zbds.top/tv/iptv4.m3u", "playerType": 1},
+        {"name": "直播源②央视频", "type": 1,
+         "url": "https://mpimg.cn/down.php/caac7a6dae8f835257a11e7a11291bf2.txt", "playerType": 1},
+        {"name": "直播源③CNTV", "type": 1,
+         "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u", "playerType": 1},
+        {"name": "直播源④中文台", "type": 1,
+         "url": "https://iptv-org.github.io/iptv/languages/zho.m3u", "playerType": 1},
     ]
+    _keep = [l for l in merged["lives"]
+             if "zhanghong1983" not in str(l.get("url") or "")]
+    merged["lives"] = _keep
     _have = {str(l.get("name")) for l in merged["lives"]}
-    for l in reversed(IPV4_LIVES):
+    for idx, l in enumerate(reversed(IPV4_LIVES)):
         if l["name"] not in _have:
             merged["lives"].insert(0, l)
             report.append(f"[直播] 补入 IPv4 源: {l['name']}")
