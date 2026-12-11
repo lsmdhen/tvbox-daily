@@ -14,6 +14,7 @@ TVBox 配置日更合并器
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -132,35 +133,43 @@ def main():
     merged.setdefault("lives", [])
     merged.setdefault("parses", [])
 
-    # ---- 直播源处理：剔掉纯 IPv6 的（IPv4 宽带放不出来），补一条纯 IPv4 的 ----
-    def _ipv6_only(l):
-        u = str(l.get("url") or "").lower()
-        n = str(l.get("name") or "").lower()
-        return "tvboxtv" in u or "ipv6" in u or "ipv6" in n
+    # ---- 直播源：精选固定源 + 自动探测的聚合源，上游源全部保留在后面 ----
+    def _live_streams(url):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                txt = r.read().decode("utf-8", "ignore")
+        except Exception:
+            return 0
+        return sum(1 for ln in txt.splitlines()
+                   if re.search(r"https?://\S+", ln)
+                   and re.search(r"m3u8|\.ts|flv|/live", ln))
 
-    _drop = [l for l in merged["lives"] if _ipv6_only(l)]
-    if _drop:
-        merged["lives"] = [l for l in merged["lives"] if not _ipv6_only(l)]
-        report.append(f"[直播] 剔除 {len(_drop)} 条纯 IPv6 源")
-
-    IPV4_LIVES = [
-        {"name": "直播源①公网zbds", "type": 1,
-         "url": "https://live.zbds.top/tv/iptv4.m3u", "playerType": 1},
-        {"name": "直播源②央视频", "type": 1,
-         "url": "https://mpimg.cn/down.php/caac7a6dae8f835257a11e7a11291bf2.txt", "playerType": 1},
-        {"name": "直播源③CNTV", "type": 1,
-         "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u", "playerType": 1},
-        {"name": "直播源④中文台", "type": 1,
-         "url": "https://iptv-org.github.io/iptv/languages/zho.m3u", "playerType": 1},
+    LIVE_CANDIDATES = [
+        ("①zbds公网", "https://live.zbds.top/tv/iptv4.m3u", 1),
+        ("②Kimentanm", "https://ghproxy.net/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u", 1),
+        ("③央视频", "https://mpimg.cn/down.php/caac7a6dae8f835257a11e7a11291bf2.txt", 1),
+        ("④CNTV", "https://peterhchina.github.io/iptv/CNTV-V4.m3u", 1),
+        ("⑤中文台", "https://iptv-org.github.io/iptv/languages/zho.m3u", 1),
+        ("⑥聚合A", "https://gh-proxy.com/https://raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt", 0),
+        ("⑦聚合B", "https://gh-proxy.com/https://raw.githubusercontent.com/vinkerq/iptv-api/refs/heads/master/iptv.txt", 0),
+        ("⑧聚合C", "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/main/tv.m3u", 1),
     ]
-    _keep = [l for l in merged["lives"]
-             if "zhanghong1983" not in str(l.get("url") or "")]
-    merged["lives"] = _keep
-    _have = {str(l.get("name")) for l in merged["lives"]}
-    for idx, l in enumerate(reversed(IPV4_LIVES)):
-        if l["name"] not in _have:
-            merged["lives"].insert(0, l)
-            report.append(f"[直播] 补入 IPv4 源: {l['name']}")
+
+    _kept, _seen = [], set()
+    for _name, _url, _typ in LIVE_CANDIDATES:
+        if "聚合" in _name:                       # 自动探测的源，挂掉就跳过
+            _n = _live_streams(_url)
+            if _n < 50:
+                report.append(f"[直播] 跳过 {_name}（仅 {_n} 条）")
+                continue
+            report.append(f"[直播] 自动加入 {_name}（{_n} 条流）")
+        _kept.append({"name": _name, "type": _typ, "url": _url, "playerType": 1})
+        _seen.add(_url)
+
+    _rest = [l for l in merged["lives"] if str(l.get("url")) not in _seen]
+    report.append(f"[直播] 精选 {len(_kept)} 条 + 上游 {len(_rest)} 条")
+    merged["lives"] = _kept + _rest
 
     if args.probe:
         cand = [s for s in merged["sites"] if str(s.get("type")) == "1"]
