@@ -20555,9 +20555,27 @@
  ],
  "lives": [
   {
-   "name": "IPv4直播-央卫",
-   "type": 0,
-   "url": "https://gcore.jsdelivr.net/gh/zhanghong1983/TVBOXZY@main/tv/live.txt",
+   "name": "直播源①公网zbds",
+   "type": 1,
+   "url": "https://live.zbds.top/tv/iptv4.m3u",
+   "playerType": 1
+  },
+  {
+   "name": "直播源②央视频",
+   "type": 1,
+   "url": "https://mpimg.cn/down.php/caac7a6dae8f835257a11e7a11291bf2.txt",
+   "playerType": 1
+  },
+  {
+   "name": "直播源③CNTV",
+   "type": 1,
+   "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u",
+   "playerType": 1
+  },
+  {
+   "name": "直播源④中文台",
+   "type": 1,
+   "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
    "playerType": 1
   },
   {
