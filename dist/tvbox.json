@@ -18945,6 +18945,12 @@
  ],
  "lives": [
   {
+   "name": "⑨多线路合并",
+   "type": 1,
+   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/lsmdhen/tvbox-daily/main/dist/live.m3u",
+   "playerType": 1
+  },
+  {
    "name": "①zbds公网",
    "type": 1,
    "url": "https://live.zbds.top/tv/iptv4.m3u",
