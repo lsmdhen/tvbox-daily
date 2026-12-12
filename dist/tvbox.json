@@ -8091,17 +8091,6 @@
    "ext": "proxy"
   },
   {
-   "key": "芒果专场",
-   "name": "[163ms|https://clun.top/fun.json] 芒果 | 采集",
-   "type": 1,
-   "api": "https://mgzyz1.com/api.php/provide/vod/",
-   "playUrl": "",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "ext": "proxy"
-  },
-  {
    "key": "dyttzy",
    "name": "[448ms|123] 电影天堂",
    "type": 1,
