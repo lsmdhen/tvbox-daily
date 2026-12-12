@@ -278,6 +278,17 @@ def main():
                          "playerType": 1})
         report.append(f"[直播] 生成港台日韩 live_hmt.m3u：{_n2} 个频道")
 
+    # 第三方测速过滤源（xJEYDAin/iptv-scraper，每天自动抓取+测速）
+    EXTRA_LIVES = [
+        ("⑪全球测速源", "https://gh-proxy.com/https://raw.githubusercontent.com/"
+                        "xJEYDAin/iptv-scraper/master/output/all_merged.m3u"),
+        ("⑫港澳专线", "https://gh-proxy.com/https://raw.githubusercontent.com/"
+                      "xJEYDAin/iptv-scraper/master/output/hk_merged.m3u"),
+    ]
+    for _nm, _u in EXTRA_LIVES:
+        if _nm not in {l["name"] for l in _kept}:
+            _kept.append({"name": _nm, "type": 1, "url": _u, "playerType": 1})
+
     _rest = [l for l in merged["lives"] if str(l.get("url")) not in _seen]
     report.append(f"[直播] 精选 {len(_kept)} 条 + 上游 {len(_rest)} 条")
     merged["lives"] = _kept + _rest
