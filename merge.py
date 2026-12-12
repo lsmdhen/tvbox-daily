@@ -283,13 +283,19 @@ def main():
     merged["lives"] = _kept + _rest
 
     # ---- 指定站点置顶：半日排第一，其余保持原顺序 ----
+    # 半日第一，其后紧跟港片/日韩/经典老片这一组，方便一进首页就看到
     PIN_FIRST = ["半日"]
+    PIN_NEXT = ["港", "粤", "韩", "日韩", "日剧", "经典", "老片", "怀旧", "TVB", "亚视"]
     _pin = [x for x in merged["sites"]
             if any(k in str(x.get("name") or "") for k in PIN_FIRST)]
-    if _pin:
-        _rest_sites = [x for x in merged["sites"] if x not in _pin]
-        merged["sites"] = _pin + _rest_sites
+    _next = [x for x in merged["sites"]
+             if x not in _pin and any(k in str(x.get("name") or "") for k in PIN_NEXT)]
+    if _pin or _next:
+        _used = set(id(x) for x in _pin + _next)
+        _rest_sites = [x for x in merged["sites"] if id(x) not in _used]
+        merged["sites"] = _pin + _next + _rest_sites
         report.append(f"[站点] 置顶: {[x.get('name') for x in _pin]}")
+        report.append(f"[站点] 港片/日韩/经典 提到第2组: {[x.get('name') for x in _next][:12]}")
 
     if args.probe:
         cand = [s for s in merged["sites"] if str(s.get("type")) == "1"]
