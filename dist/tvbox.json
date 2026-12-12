@@ -18951,6 +18951,12 @@
    "playerType": 1
   },
   {
+   "name": "⑩港台日韩",
+   "type": 1,
+   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/lsmdhen/tvbox-daily/main/dist/live_hmt.m3u",
+   "playerType": 1
+  },
+  {
    "name": "①zbds公网",
    "type": 1,
    "url": "https://live.zbds.top/tv/iptv4.m3u",
