@@ -82,7 +82,7 @@ def probe(site):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--probe", type=int, default=0, help="1=探测采集站可用性")
+    ap.add_argument("--probe", type=int, default=1, help="1=探测采集站可用性(默认开), 0=关")
     ap.add_argument("--out", default="tvbox.json")
     args = ap.parse_args()
 
