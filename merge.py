@@ -72,7 +72,7 @@ def probe(site):
     for method in ("HEAD", "GET"):
         try:
             req = urllib.request.Request(api, method=method, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=4) as r:
+            with urllib.request.urlopen(req, timeout=8) as r:
                 if r.status < 400:
                     return True
         except Exception:
