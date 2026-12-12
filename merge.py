@@ -171,12 +171,14 @@ def main():
     report.append(f"[直播] 精选 {len(_kept)} 条 + 上游 {len(_rest)} 条")
     merged["lives"] = _kept + _rest
 
-    # ---- 4K 站点提到最前：名字含 4K 的排前面，其余保持原顺序 ----
-    _4k = [x for x in merged["sites"] if "4K" in str(x.get("name") or "").upper()]
-    if _4k:
-        _other = [x for x in merged["sites"] if x not in _4k]
-        merged["sites"] = _4k + _other
-        report.append(f"[站点] {len(_4k)} 个 4K 站点已提到最前")
+    # ---- 指定站点置顶：半日排第一，其余保持原顺序 ----
+    PIN_FIRST = ["半日"]
+    _pin = [x for x in merged["sites"]
+            if any(k in str(x.get("name") or "") for k in PIN_FIRST)]
+    if _pin:
+        _rest_sites = [x for x in merged["sites"] if x not in _pin]
+        merged["sites"] = _pin + _rest_sites
+        report.append(f"[站点] 置顶: {[x.get('name') for x in _pin]}")
 
     if args.probe:
         cand = [s for s in merged["sites"] if str(s.get("type")) == "1"]
