@@ -2538,6 +2538,187 @@
    }
   },
   {
+   "key": "TVB云播",
+   "name": "TVB云播",
+   "type": 3,
+   "api": "https://raw.githubusercontent.com/qist/tvbox/master/py/TVB云播.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "changeable": 1
+  },
+  {
+   "key": "韩圈",
+   "name": "韩圈 • APP",
+   "type": 3,
+   "api": "csp_Hxq",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "电影港",
+   "name": "电影港 • 磁力",
+   "type": 3,
+   "api": "csp_DianYingG",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "粤迷",
+   "name": "🦊粤迷┃港剧",
+   "type": 3,
+   "api": "csp_MaiDuiDuiGuard",
+   "timeout": 10,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "韩剧",
+   "name": "🐱韩迷┃外剧",
+   "type": 3,
+   "api": "csp_HanquanGuard",
+   "timeout": 10,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "韩小圈",
+   "name": "韩小圈",
+   "type": 3,
+   "api": "https://gitee.com/kevin0973/lc/raw/master/lib/%E9%9F%A9%E5%B0%8F%E5%9C%88.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "changeable": 1
+  },
+  {
+   "key": "csp_CandyMuj_hjtv",
+   "name": "[118ms|noimank] 💖韩剧TV",
+   "type": 3,
+   "api": "csp_CandyMuj_hjtv",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "hanju",
+   "name": "[166ms|我的] 🇰🇷韩剧┃影视",
+   "type": 3,
+   "api": "csp_HanJuTV",
+   "searchable": 1,
+   "quickSearch": 1,
+   "timeout": 12,
+   "ext": {
+    "url": "https://hxqapi.hiyun.tv"
+   }
+  },
+  {
+   "key": "WexHanXiaoQuan",
+   "name": "[387ms|1] 💥韩剧┃秒播💥",
+   "type": 3,
+   "api": "csp_WexAiHanXiaoQuanGuard",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 0
+  },
+  {
+   "name": "[598ms|大嗷呜] 🔥┃经典┃推荐",
+   "key": "Xxxg",
+   "type": 3,
+   "api": "csp_XxxgAmns",
+   "searchable": 0,
+   "quickSearch": 0,
+   "changeable": 0,
+   "ext": "Xxxg"
+  },
+  {
+   "name": "[598ms|大嗷呜] 🚀┃韩剧┃秒播",
+   "key": "Hxq",
+   "type": 3,
+   "api": "csp_HxqAmns",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "韩剧看看",
+   "name": "[678ms|软件] 韩剧｜影视",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "ext": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/json/HJKK.json"
+  },
+  {
+   "key": "T4-huya",
+   "name": "[844ms|00000] 影视-虎牙经典(T4)",
+   "type": 4,
+   "api": "https://catbox.n13.club/t9/huya.php"
+  },
+  {
+   "key": "csp_XYQHiker_电影港",
+   "name": "[2274ms|御制(无采集)-加速] 电影港|磁4K",
+   "type": 3,
+   "api": "csp_XYQHiker",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/25175/tvyuan/master/lib/电影港磁力.json"
+  },
+  {
+   "key": "HkTv",
+   "name": "[2501ms|接口] TVB云播影视",
+   "type": 3,
+   "api": "csp_HkTv",
+   "searchable": 0,
+   "filterable": 1,
+   "ext": "http://www.hktvyb.vip/"
+  },
+  {
+   "key": "csp_hanjulao",
+   "name": "🏵┃韩剧┃高清",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "jar": "https://raw.liucn.cc/box/libs/jar/HCCX.jar",
+   "ext": "https://raw.liucn.cc/box/libs/hccx/hanjulao.json"
+  },
+  {
+   "key": "csp_TVB",
+   "name": "🅱️┃TVB┃云播",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "jar": "https://raw.liucn.cc/box/libs/jar/HCCX.jar",
+   "ext": "https://raw.liucn.cc/box/libs/hccx/TVB云播.json"
+  },
+  {
+   "key": "XYQH_电影港",
+   "name": "🛳┃港口┃磁力",
+   "type": 3,
+   "playerType": 1,
+   "api": "csp_XYQHiker",
+   "jar": "https://raw.liucn.cc/box/libs/jar/XYQH.jar",
+   "ext": "https://raw.liucn.cc/box/libs/xyq/港口.json"
+  },
+  {
+   "key": "央视经典",
+   "name": "📺央视｜经典",
+   "type": 3,
+   "api": "csp_Bili",
+   "searchable": 0,
+   "quickSearch": 1,
+   "filterable": 1,
+   "jar": "https://raw.liucn.cc/box/libs/jar/HCCX.jar",
+   "ext": "https://raw.liucn.cc/box/libs/hccx/哔哩经典.json"
+  },
+  {
    "key": "drpy_js_豆瓣",
    "name": "搜索 • 豆瓣",
    "type": 3,
@@ -2662,16 +2843,6 @@
    "changeable": 1
   },
   {
-   "key": "TVB云播",
-   "name": "TVB云播",
-   "type": 3,
-   "api": "https://raw.githubusercontent.com/qist/tvbox/master/py/TVB云播.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 0,
-   "changeable": 1
-  },
-  {
    "key": "红果短剧",
    "name": "红果 • 短剧",
    "type": 3,
@@ -2760,15 +2931,6 @@
     "sk": "SK-woniu-thanks",
     "ver": "1"
    }
-  },
-  {
-   "key": "韩圈",
-   "name": "韩圈 • APP",
-   "type": 3,
-   "api": "csp_Hxq",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
   },
   {
    "key": "师兄",
@@ -3516,15 +3678,6 @@
    "quickSearch": 1,
    "filterable": 1,
    "ext": "https://xunlei8.me"
-  },
-  {
-   "key": "电影港",
-   "name": "电影港 • 磁力",
-   "type": 3,
-   "api": "csp_DianYingG",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
   },
   {
    "key": "阿里云盘",
@@ -4575,26 +4728,6 @@
    "indexs": 0
   },
   {
-   "key": "粤迷",
-   "name": "🦊粤迷┃港剧",
-   "type": 3,
-   "api": "csp_MaiDuiDuiGuard",
-   "timeout": 10,
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 1
-  },
-  {
-   "key": "韩剧",
-   "name": "🐱韩迷┃外剧",
-   "type": 3,
-   "api": "csp_HanquanGuard",
-   "timeout": 10,
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 1
-  },
-  {
    "key": "光影",
    "name": "🌞光影┃不卡",
    "type": 3,
@@ -5582,16 +5715,6 @@
     "分类url": "https://www.foxjun.com/channel/{cateId}.html?apage1={catepg}",
     "分类": "国产剧$guochanju#电影$dianying#动画$donghua#美欧剧$meiouju#日韩剧$rihanju"
    }
-  },
-  {
-   "key": "韩小圈",
-   "name": "韩小圈",
-   "type": 3,
-   "api": "https://gitee.com/kevin0973/lc/raw/master/lib/%E9%9F%A9%E5%B0%8F%E5%9C%88.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 0,
-   "changeable": 1
   },
   {
    "key": "csp_xpath___在线之家",
@@ -8531,15 +8654,6 @@
    "filterable": 1
   },
   {
-   "key": "csp_CandyMuj_hjtv",
-   "name": "[118ms|noimank] 💖韩剧TV",
-   "type": 3,
-   "api": "csp_CandyMuj_hjtv",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "csp_CandyMuj_haokongbu",
    "name": "[118ms|noimank] 💖好恐怖",
    "type": 3,
@@ -10737,18 +10851,6 @@
    }
   },
   {
-   "key": "hanju",
-   "name": "[166ms|我的] 🇰🇷韩剧┃影视",
-   "type": 3,
-   "api": "csp_HanJuTV",
-   "searchable": 1,
-   "quickSearch": 1,
-   "timeout": 12,
-   "ext": {
-    "url": "https://hxqapi.hiyun.tv"
-   }
-  },
-  {
    "key": "JpysWorld",
    "name": "[166ms|我的] 🌏金牌┃1080P",
    "type": 3,
@@ -11217,15 +11319,6 @@
    "name": "[387ms|1] 💓逸动┃4K💓",
    "type": 3,
    "api": "csp_AiNewYiDong4KGuard",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0
-  },
-  {
-   "key": "WexHanXiaoQuan",
-   "name": "[387ms|1] 💥韩剧┃秒播💥",
-   "type": 3,
-   "api": "csp_WexAiHanXiaoQuanGuard",
    "searchable": 1,
    "quickSearch": 1,
    "changeable": 0
@@ -12147,16 +12240,6 @@
    "ext": "Hgdh"
   },
   {
-   "name": "[598ms|大嗷呜] 🔥┃经典┃推荐",
-   "key": "Xxxg",
-   "type": 3,
-   "api": "csp_XxxgAmns",
-   "searchable": 0,
-   "quickSearch": 0,
-   "changeable": 0,
-   "ext": "Xxxg"
-  },
-  {
    "name": "[598ms|大嗷呜] 🔥┃下饭┃推荐",
    "key": "Xfdh",
    "type": 3,
@@ -12336,15 +12419,6 @@
    "key": "SheQuwon",
    "type": 3,
    "api": "csp_SheQuwonAmns",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 1
-  },
-  {
-   "name": "[598ms|大嗷呜] 🚀┃韩剧┃秒播",
-   "key": "Hxq",
-   "type": 3,
-   "api": "csp_HxqAmns",
    "searchable": 1,
    "quickSearch": 1,
    "changeable": 1
@@ -13386,13 +13460,6 @@
    "ext": "https://shdy5.us"
   },
   {
-   "key": "韩剧看看",
-   "name": "[678ms|软件] 韩剧｜影视",
-   "type": 3,
-   "api": "csp_XBPQ",
-   "ext": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/json/HJKK.json"
-  },
-  {
    "key": "小镇影视",
    "name": "[678ms|软件] 小镇｜影视",
    "type": 3,
@@ -13832,12 +13899,6 @@
    "name": "[844ms|00000] 影视-采集(T4)",
    "type": 4,
    "api": "https://catbox.n13.club/t9/caiji.php"
-  },
-  {
-   "key": "T4-huya",
-   "name": "[844ms|00000] 影视-虎牙经典(T4)",
-   "type": 4,
-   "api": "https://catbox.n13.club/t9/huya.php"
   },
   {
    "key": "T4-lunbo",
@@ -15721,16 +15782,6 @@
    "ext": "https://raw.githubusercontent.com/25175/tvyuan/master/lib/Vidhub视频库.json"
   },
   {
-   "key": "csp_XYQHiker_电影港",
-   "name": "[2274ms|御制(无采集)-加速] 电影港|磁4K",
-   "type": 3,
-   "api": "csp_XYQHiker",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "ext": "https://raw.githubusercontent.com/25175/tvyuan/master/lib/电影港磁力.json"
-  },
-  {
    "key": "csp_XYQHiker_88影院",
    "name": "[2274ms|御制(无采集)-加速] 88影院|御",
    "type": 3,
@@ -16537,15 +16588,6 @@
    "filterable": 1
   },
   {
-   "key": "HkTv",
-   "name": "[2501ms|接口] TVB云播影视",
-   "type": 3,
-   "api": "csp_HkTv",
-   "searchable": 0,
-   "filterable": 1,
-   "ext": "http://www.hktvyb.vip/"
-  },
-  {
    "key": "NGkt",
    "name": "[2501ms|接口] 瓜瓜",
    "type": 3,
@@ -17324,17 +17366,6 @@
    "jar": "https://raw.liucn.cc/box/libs/jar/XYQH.jar"
   },
   {
-   "key": "csp_hanjulao",
-   "name": "🏵┃韩剧┃高清",
-   "type": 3,
-   "api": "csp_XBPQ",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "jar": "https://raw.liucn.cc/box/libs/jar/HCCX.jar",
-   "ext": "https://raw.liucn.cc/box/libs/hccx/hanjulao.json"
-  },
-  {
    "key": "XYQH_JOJO",
    "name": "🍁┃久久┃影视",
    "type": 3,
@@ -17988,17 +18019,6 @@
    "ext": "https://raw.liucn.cc/box/libs/hccx/奇优影院.json"
   },
   {
-   "key": "csp_TVB",
-   "name": "🅱️┃TVB┃云播",
-   "type": 3,
-   "api": "csp_XBPQ",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "jar": "https://raw.liucn.cc/box/libs/jar/HCCX.jar",
-   "ext": "https://raw.liucn.cc/box/libs/hccx/TVB云播.json"
-  },
-  {
    "key": "csp_骚火",
    "name": "🅱️┃骚火┃影视",
    "type": 3,
@@ -18469,15 +18489,6 @@
    "ext": "https://raw.liucn.cc/box/lib/dr/kuba.js"
   },
   {
-   "key": "XYQH_电影港",
-   "name": "🛳┃港口┃磁力",
-   "type": 3,
-   "playerType": 1,
-   "api": "csp_XYQHiker",
-   "jar": "https://raw.liucn.cc/box/libs/jar/XYQH.jar",
-   "ext": "https://raw.liucn.cc/box/libs/xyq/港口.json"
-  },
-  {
    "key": "csp_MeijuMi",
    "name": "🧲美剧迷",
    "type": 3,
@@ -18528,17 +18539,6 @@
    "filterable": 1,
    "jar": "https://raw.liucn.cc/box/libs/jar/HCCX.jar",
    "ext": "https://raw.liucn.cc/box/libs/hccx/py_央视少儿.py"
-  },
-  {
-   "key": "央视经典",
-   "name": "📺央视｜经典",
-   "type": 3,
-   "api": "csp_Bili",
-   "searchable": 0,
-   "quickSearch": 1,
-   "filterable": 1,
-   "jar": "https://raw.liucn.cc/box/libs/jar/HCCX.jar",
-   "ext": "https://raw.liucn.cc/box/libs/hccx/哔哩经典.json"
   },
   {
    "key": "csp_XPath_企鹅体育",
