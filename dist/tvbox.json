@@ -19005,6 +19005,18 @@
    "playerType": 1
   },
   {
+   "name": "⑪全球测速源",
+   "type": 1,
+   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xJEYDAin/iptv-scraper/master/output/all_merged.m3u",
+   "playerType": 1
+  },
+  {
+   "name": "⑫港澳专线",
+   "type": 1,
+   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xJEYDAin/iptv-scraper/master/output/hk_merged.m3u",
+   "playerType": 1
+  },
+  {
    "name": "live",
    "type": 0,
    "url": "https://epg.pw/test_channels.m3u",
