@@ -64,6 +64,85 @@ def absolutize(node, base):
     return node
 
 
+def fetch_text(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        return r.read().decode("utf-8-sig", "ignore")
+
+
+def _live_pairs(url):
+    """抓一个 m3u/txt 直播清单，返回 [(频道名, 播放地址)]"""
+    try:
+        txt = fetch_text(url)
+    except Exception:
+        return []
+    out, cur = [], None
+    for ln in txt.splitlines():
+        ln = ln.strip()
+        if not ln:
+            continue
+        if ln.startswith("#EXTINF"):
+            m = ln.split(",")[-1].strip()
+            cur = m or None
+        elif ln.startswith("#"):
+            continue
+        elif ln.lower().startswith(("http://", "https://", "rtp://", "rtsp://", "rtmp://")):
+            if cur:
+                out.append((cur, ln))
+            cur = None
+        elif "," in ln:                     # txt: 名称,url
+            n, _, u = ln.partition(",")
+            u = u.strip()
+            if u.lower().startswith(("http://", "https://", "rtp://", "rtsp://")):
+                out.append((n.strip(), u))
+    return out
+
+
+def _norm(name):
+    n = re.sub(r"\[[^\]]*\]|【[^】]*】|\([^)]*\)|（[^）]*）", "", name)
+    for w in ("高清", "超清", "标清", "蓝光", "HD", "SD", "4K", "1080P",
+              "720P", "576P", "HEVC", "H265", "H264"):
+        n = n.replace(w, "").replace(w.lower(), "")
+    n = re.sub(r"[\s\-_]+", "", n).upper()
+    return n or name.strip()
+
+
+def build_live_m3u(sources, out_path, per_ch=5, max_ch=500):
+    """把多个源按频道名合并，同一频道保留多条线路，TVBox 超时换源时才切得动"""
+    order, bucket = [], {}
+    for u in sources:
+        for name, url in _live_pairs(u):
+            k = _norm(name)
+            if not k:
+                continue
+            if k not in bucket:
+                bucket[k] = [name, []]
+                order.append(k)
+            if len(bucket[k][1]) < per_ch and url not in bucket[k][1]:
+                bucket[k][1].append(url)
+    # 中文频道优先（CCTV/卫视/地方台），免得上限截断时全剩外国台
+    def _cjk(k):
+        return 0 if re.search(r"[\u4e00-\u9fff]", bucket[k][0]) or k.startswith("CCTV") else 1
+    order.sort(key=_cjk)
+
+    lines = ['#EXTM3U x-tvg-url="http://epg.51zmt.top:8000/e.xml"']
+    n = 0
+    for k in order:
+        name, urls = bucket[k]
+        if not urls:
+            continue
+        for u in urls:                       # 同一频道多行，盒子端就是"源1/源2"
+            lines.append(f'#EXTINF:-1,{name}')
+            lines.append(u)
+        n += 1
+        if n >= max_ch:
+            break
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return n
+
+
 def probe(site):
     """只探 type=1(json/xml采集站) 的 api，HEAD 不通再 GET 一次"""
     api = site.get("api") or ""
@@ -166,6 +245,22 @@ def main():
             report.append(f"[直播] 自动加入 {_name}（{_n} 条流）")
         _kept.append({"name": _name, "type": _typ, "url": _url, "playerType": 1})
         _seen.add(_url)
+
+    # 多线路合并：把几个大清单按频道名归并，一台多线，配合"超时换源"才稳
+    LIVE_SRC = [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u",
+        "https://live.zbds.top/tv/iptv4.m3u",
+        "https://peterhchina.github.io/iptv/CNTV-V4.m3u",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/vinkerq/iptv-api/refs/heads/master/iptv.txt",
+    ]
+    _n = build_live_m3u(LIVE_SRC, os.path.join(OUT_DIR, "live.m3u"))
+    if _n:
+        _kept.insert(0, {"name": "⑨多线路合并", "type": 1,
+                         "url": "https://gh-proxy.com/https://raw.githubusercontent.com/"
+                                "lsmdhen/tvbox-daily/main/dist/live.m3u",
+                         "playerType": 1})
+        report.append(f"[直播] 生成多线路合并 live.m3u：{_n} 个频道")
 
     _rest = [l for l in merged["lives"] if str(l.get("url")) not in _seen]
     report.append(f"[直播] 精选 {len(_kept)} 条 + 上游 {len(_rest)} 条")
