@@ -284,6 +284,8 @@ def main():
                         "xJEYDAin/iptv-scraper/master/output/all_merged.m3u"),
         ("⑫港澳专线", "https://gh-proxy.com/https://raw.githubusercontent.com/"
                       "xJEYDAin/iptv-scraper/master/output/hk_merged.m3u"),
+        ("⑬省市台IPv4", "https://gh-proxy.com/https://raw.githubusercontent.com/"
+                        "xiongjian83/TV1/master/output/ipv4/result.m3u"),
     ]
     for _nm, _u in EXTRA_LIVES:
         if _nm not in {l["name"] for l in _kept}:
