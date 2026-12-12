@@ -262,6 +262,22 @@ def main():
                          "playerType": 1})
         report.append(f"[直播] 生成多线路合并 live.m3u：{_n} 个频道")
 
+    LIVE_HMT = [
+        "https://iptv-org.github.io/iptv/countries/hk.m3u",
+        "https://iptv-org.github.io/iptv/countries/tw.m3u",
+        "https://iptv-org.github.io/iptv/countries/jp.m3u",
+        "https://iptv-org.github.io/iptv/countries/kr.m3u",
+        "https://iptv-org.github.io/iptv/countries/mo.m3u",
+    ]
+    _n2 = build_live_m3u(LIVE_HMT, os.path.join(OUT_DIR, "live_hmt.m3u"),
+                         per_ch=3, max_ch=300)
+    if _n2:
+        _kept.insert(1, {"name": "⑩港台日韩", "type": 1,
+                         "url": "https://gh-proxy.com/https://raw.githubusercontent.com/"
+                                "lsmdhen/tvbox-daily/main/dist/live_hmt.m3u",
+                         "playerType": 1})
+        report.append(f"[直播] 生成港台日韩 live_hmt.m3u：{_n2} 个频道")
+
     _rest = [l for l in merged["lives"] if str(l.get("url")) not in _seen]
     report.append(f"[直播] 精选 {len(_kept)} 条 + 上游 {len(_rest)} 条")
     merged["lives"] = _kept + _rest
