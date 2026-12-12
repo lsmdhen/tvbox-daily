@@ -19017,6 +19017,12 @@
    "playerType": 1
   },
   {
+   "name": "⑬省市台IPv4",
+   "type": 1,
+   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xiongjian83/TV1/master/output/ipv4/result.m3u",
+   "playerType": 1
+  },
+  {
    "name": "live",
    "type": 0,
    "url": "https://epg.pw/test_channels.m3u",
