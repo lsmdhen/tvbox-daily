@@ -8156,6 +8156,17 @@
    "ext": "proxy"
   },
   {
+   "key": "芒果专场",
+   "name": "[201ms|https://clun.top/fun.json] 芒果 | 采集",
+   "type": 1,
+   "api": "https://mgzyz1.com/api.php/provide/vod/",
+   "playUrl": "",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "proxy"
+  },
+  {
    "key": "牛牛影视",
    "name": "[220ms|5] 牛牛影视",
    "type": 1,
@@ -20140,6 +20151,12 @@
   }
  ],
  "lives": [
+  {
+   "name": "⑭实测可用(只留能播的)",
+   "type": 1,
+   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/lsmdhen/tvbox-daily/main/dist/live_ok.m3u",
+   "playerType": 1
+  },
   {
    "name": "⑨多线路合并",
    "type": 1,
