@@ -2,8 +2,6 @@
 #EXTINF:-1,2026-12-13 10:12:18
 http://122.136.195.178:8085/hls/1/index.m3u8
 #EXTINF:-1,CCTV-1
-http://122.136.195.178:8085/hls/1/index.m3u8
-#EXTINF:-1,CCTV-1
 http://113.195.172.192:1808/hls/158/index.m3u8
 #EXTINF:-1,CCTV-2
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8
@@ -65,12 +63,8 @@ http://sagrad.org:8181/3m1080p/cetv1hd.m3u8
 http://173.208.212.130:8181/1080p/cetv1hd.m3u8
 #EXTINF:-1,CETV-1
 http://204.12.221.218:8181/3m1080p/cetv1hd.m3u8
-#EXTINF:-1,CETV-2
-http://106.59.3.189:55555/rtp/239.200.201.121:8780
 #EXTINF:-1,CETV-4
 http://39.77.159.206:4002/rtp/239.253.254.116:8000
-#EXTINF:-1,CETV-4
-http://106.59.3.189:55555/rtp/239.200.201.122:8784
 #EXTINF:-1,文化精品
 http://124.112.189.42:4022/rtp/238.1.79.54:4568
 #EXTINF:-1,风云音乐
@@ -295,6 +289,8 @@ http://38.75.136.137:98/gslb/dsdqpub/dycjhd.m3u8?auth=testpub
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dycjhd
 #EXTINF:-1,上海都市
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=shylhd
+#EXTINF:-1,全纪实
+http://139.196.151.191/rtp/239.45.3.135:5140
 #EXTINF:-1,哈哈炫动
 http://38.75.136.137:98/gslb/dsdqpub/xdkthd.m3u8?auth=testpub
 #EXTINF:-1,哈哈炫动
@@ -317,6 +313,10 @@ http://204.12.221.218:8181/3m1080p/dsjchd.m3u8
 http://192.151.150.154/live/dsjchd.m3u8
 #EXTINF:-1,金山电视台
 https://pili-live-hls.wdit.com.cn/wditlive/8818dfe5f4df45ba9a3f32964d172fb2b6d3.m3u8
+#EXTINF:-1,璧山综合
+http://222.179.42.129:8181/hls1.m3u8?zzhongqd
+#EXTINF:-1,璧山综合
+http://222.179.42.129:8181/hls1.m3u8
 #EXTINF:-1,铜梁综合
 http://183.64.174.171:40123/ch1.m3u8
 #EXTINF:-1,铜梁综合
@@ -358,11 +358,11 @@ https://live.wjyanghu.com/live/CH1.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%
 #EXTINF:-1,武进新闻
 http://live.wjyanghu.com/live/CH1.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]
 #EXTINF:-1,武进生活
+https://live.wjyanghu.com/live/CH2.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]
+#EXTINF:-1,武进生活
 https://live.wjyanghu.com/live/CH2.m3u8?zjiangsd
 #EXTINF:-1,武进生活
 http://live.wjyanghu.com/live/CH2.m3u8
-#EXTINF:-1,武进生活
-https://live.wjyanghu.com/live/CH2.m3u8
 #EXTINF:-1,苏州4k
 https://live-auth.51kandianshi.com/szgd/csztv4k_hd.m3u8
 #EXTINF:-1,苏州电影娱乐
@@ -425,6 +425,8 @@ https://m3u8channel-yc.yunxya.com/nmip-media/channellive/channel100103/playlist.
 http://qcfile.qcrmt.com/nmip-media/channellive/channel100933/playlist.m3u8
 #EXTINF:-1,河北都市
 https://radio.pull.hebtv.com/live/hebnczx.m3u8
+#EXTINF:-1,衡山
+http://live.hznet.tv:1935/live/live1/500K/tzwj_video.m3u8
 #EXTINF:-1,嘉峪关综合
 https://play.kankanlive.com/live/1656487214793905.m3u8
 #EXTINF:-1,嘉峪关综合
@@ -447,6 +449,12 @@ http://218.84.127.245:1026/hls/main1/playlist.m3u8?zxinjd,
 http://218.84.12.186:8001/hls/main/playlist.m3u8?zxinjd
 #EXTINF:-1,山东文旅
 http://58.57.40.22:9901/tsfile/live/1023_1.m3u8
+#EXTINF:-1,菏泽新闻综合
+http://live.hznet.tv:1935/live/live1/500k/tzwj_video.m3u8
+#EXTINF:-1,菏泽新闻综合
+http://live.hznet.tv:1935/live/live1/500K/tzwj_video.m3u8?shandd
+#EXTINF:-1,菏泽经济生活
+http://live.hznet.tv:1935/live/live2/500k/tzwj_video.m3u8
 #EXTINF:-1,万荣综合
 http://60.222.246.220:19433/hls1.m3u8
 #EXTINF:-1,大宁综合
@@ -591,12 +599,16 @@ http://play-radio-stream3.hndt.com/now/Or5au0KN/playlist.m3u8
 http://173.208.234.146/live/vlxyj.m3u8
 #EXTINF:-1,闯关东
 http://173.208.234.146/live/lbchuangguandong.m3u8
+#EXTINF:-1,凤凰卫视
+http://r.jdshipin.com/0Rp07
 #EXTINF:-1,NovaTVBrasov[Not24/7]
 http://novapress.ro:2022/live/nova/playlist.m3u8
 #EXTINF:-1,TVB 翡翠台
 http://r.jdshipin.com/qClQf
 #EXTINF:-1,TVB 明珠台
 http://r.jdshipin.com/ZQ4kN
+#EXTINF:-1,TVBPlus
+http://r.jdshipin.com/Nr5jq
 #EXTINF:-1,华丽翡翠台
 http://r.jdshipin.com/thuYX
 #EXTINF:-1,TVBS 新闻台
@@ -691,8 +703,6 @@ http://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5.m3
 https://hrtv.118138.xyz/hr/VFZCIEoy.m3u8
 #EXTINF:-1,TVBPearl
 http://cdn5.163189.xyz/163189/mzt
-#EXTINF:-1,TVB经典台
-https://hrtv.118138.xyz/hr/VFZC57uP5YW45Y-w.m3u8
 #EXTINF:-1,tvbs闽南
 http://aktv.top/AKTV/live/aktv/tvbs/AKTV.m3u8
 #EXTINF:-1,ViuTV
@@ -701,6 +711,10 @@ http://r.jdshipin.com/vSJvl
 https://cdn5.163189.xyz/live/rthk31/stream.m3u8
 #EXTINF:-1,RTHK 32
 https://cdn5.163189.xyz/live/rthk32/stream.m3u8
+#EXTINF:-1,RTHKTV31[Geo-blocked]
+https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8
+#EXTINF:-1,RTHKTV31[Geo-blocked]
+https://rthklive1-lh.akamaihd.net/i/rthk31_1@167495/master.m3u8
 #EXTINF:-1,HOY TV
 http://r.jdshipin.com/sFw4S
 #EXTINF:-1,Now TVNEWS
