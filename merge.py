@@ -271,14 +271,14 @@ def main():
                    and re.search(r"m3u8|\.ts|flv|/live", ln))
 
     LIVE_CANDIDATES = [
-        ("①zbds公网", "https://live.zbds.top/tv/iptv4.m3u", 1),
-        ("②Kimentanm", "https://ghproxy.net/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u", 1),
-        ("③央视频", "https://mpimg.cn/down.php/caac7a6dae8f835257a11e7a11291bf2.txt", 1),
-        ("④CNTV", "https://peterhchina.github.io/iptv/CNTV-V4.m3u", 1),
-        ("⑤中文台", "https://iptv-org.github.io/iptv/languages/zho.m3u", 1),
+        ("①zbds公网", "https://live.zbds.top/tv/iptv4.m3u", 0),
+        ("②Kimentanm", "https://ghproxy.net/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u", 0),
+        ("③央视频", "https://mpimg.cn/down.php/caac7a6dae8f835257a11e7a11291bf2.txt", 0),
+        ("④CNTV", "https://peterhchina.github.io/iptv/CNTV-V4.m3u", 0),
+        ("⑤中文台", "https://iptv-org.github.io/iptv/languages/zho.m3u", 0),
         ("⑥聚合A", "https://gh-proxy.com/https://raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt", 0),
         ("⑦聚合B", "https://gh-proxy.com/https://raw.githubusercontent.com/vinkerq/iptv-api/refs/heads/master/iptv.txt", 0),
-        ("⑧聚合C", "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/main/tv.m3u", 1),
+        ("⑧聚合C", "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/main/tv.m3u", 0),
     ]
 
     _kept, _seen = [], set()
@@ -302,7 +302,7 @@ def main():
     ]
     _n = build_live_m3u(LIVE_SRC, os.path.join(OUT_DIR, "live.m3u"))
     if _n:
-        _kept.insert(0, {"name": "⑨多线路合并", "type": 1,
+        _kept.insert(0, {"name": "⑨多线路合并", "type": 0,
                          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/"
                                 "lsmdhen/tvbox-daily/main/dist/live.m3u",
                          "playerType": 1})
@@ -318,7 +318,7 @@ def main():
     _n2 = build_live_m3u(LIVE_HMT, os.path.join(OUT_DIR, "live_hmt.m3u"),
                          per_ch=3, max_ch=300)
     if _n2:
-        _kept.insert(1, {"name": "⑩港台日韩", "type": 1,
+        _kept.insert(1, {"name": "⑩港台日韩", "type": 0,
                          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/"
                                 "lsmdhen/tvbox-daily/main/dist/live_hmt.m3u",
                          "playerType": 1})
@@ -335,7 +335,7 @@ def main():
     ]
     for _nm, _u in EXTRA_LIVES:
         if _nm not in {l["name"] for l in _kept}:
-            _kept.append({"name": _nm, "type": 1, "url": _u, "playerType": 1})
+            _kept.append({"name": _nm, "type": 0, "url": _u, "playerType": 1})
 
     # 实测可用：⑬+⑫ 逐条测速后再合并，只留真能出画面的
     VERIFY_SRC = [
@@ -344,12 +344,14 @@ def main():
     ]
     _n3, _good, _all = build_verified_m3u(VERIFY_SRC, os.path.join(OUT_DIR, "live_ok.m3u"))
     if _n3:
-        _kept.insert(0, {"name": "⑭实测可用(只留能播的)", "type": 1,
+        _kept.insert(0, {"name": "⑭实测可用(只留能播的)", "type": 0,
                          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/"
                                 "lsmdhen/tvbox-daily/main/dist/live_ok.m3u",
                          "playerType": 1})
         report.append(f"[直播] 实测 {_all} 条线路，活 {_good} 条 -> live_ok.m3u {_n3} 频道")
 
+    for _l in _kept:
+        _l["type"] = 0                       # m3u/txt 列表一律 type=0，否则盒子解析不出频道
     _rest = [l for l in merged["lives"] if str(l.get("url")) not in _seen]
     report.append(f"[直播] 精选 {len(_kept)} 条 + 上游 {len(_rest)} 条")
     merged["lives"] = _kept + _rest
