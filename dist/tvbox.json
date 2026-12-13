@@ -20153,49 +20153,49 @@
  "lives": [
   {
    "name": "⑭实测可用(只留能播的)",
-   "type": 1,
+   "type": 0,
    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/lsmdhen/tvbox-daily/main/dist/live_ok.m3u",
    "playerType": 1
   },
   {
    "name": "⑨多线路合并",
-   "type": 1,
+   "type": 0,
    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/lsmdhen/tvbox-daily/main/dist/live.m3u",
    "playerType": 1
   },
   {
    "name": "⑩港台日韩",
-   "type": 1,
+   "type": 0,
    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/lsmdhen/tvbox-daily/main/dist/live_hmt.m3u",
    "playerType": 1
   },
   {
    "name": "①zbds公网",
-   "type": 1,
+   "type": 0,
    "url": "https://live.zbds.top/tv/iptv4.m3u",
    "playerType": 1
   },
   {
    "name": "②Kimentanm",
-   "type": 1,
+   "type": 0,
    "url": "https://ghproxy.net/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
    "playerType": 1
   },
   {
    "name": "③央视频",
-   "type": 1,
+   "type": 0,
    "url": "https://mpimg.cn/down.php/caac7a6dae8f835257a11e7a11291bf2.txt",
    "playerType": 1
   },
   {
    "name": "④CNTV",
-   "type": 1,
+   "type": 0,
    "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u",
    "playerType": 1
   },
   {
    "name": "⑤中文台",
-   "type": 1,
+   "type": 0,
    "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
    "playerType": 1
   },
@@ -20213,25 +20213,25 @@
   },
   {
    "name": "⑧聚合C",
-   "type": 1,
+   "type": 0,
    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/main/tv.m3u",
    "playerType": 1
   },
   {
    "name": "⑪全球测速源",
-   "type": 1,
+   "type": 0,
    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xJEYDAin/iptv-scraper/master/output/all_merged.m3u",
    "playerType": 1
   },
   {
    "name": "⑫港澳专线",
-   "type": 1,
+   "type": 0,
    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xJEYDAin/iptv-scraper/master/output/hk_merged.m3u",
    "playerType": 1
   },
   {
    "name": "⑬省市台IPv4",
-   "type": 1,
+   "type": 0,
    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xiongjian83/TV1/master/output/ipv4/result.m3u",
    "playerType": 1
   },
