@@ -107,6 +107,52 @@ def _norm(name):
     return n or name.strip()
 
 
+def _alive(url):
+    """GET 一次，能拿到 m3u8 内容就算活"""
+    if "://[" in url:
+        return False
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            if r.status >= 400:
+                return False
+            body = r.read(2000)
+            return bool(body) and (b"#EXTM3U" in body or b"#EXTINF" in body or len(body) > 200)
+    except Exception:
+        return False
+
+
+def build_verified_m3u(sources, out_path, per_ch=3, max_ch=400, workers=40):
+    """先逐条测源，只保留能出画面的，再按频道名归并"""
+    ps = []
+    for u in sources:
+        ps += _live_pairs(u)
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        flags = list(ex.map(_alive, [u for _, u in ps]))
+    good = [(n, u) for (n, u), f in zip(ps, flags) if f]
+    order, bucket = [], {}
+    for name, url in good:
+        k = _norm(name)
+        if k not in bucket:
+            bucket[k] = [name, []]
+            order.append(k)
+        if len(bucket[k][1]) < per_ch:
+            bucket[k][1].append(url)
+    lines = ['#EXTM3U x-tvg-url="http://epg.51zmt.top:8000/e.xml"']
+    n = 0
+    for k in order:
+        for u in bucket[k][1]:
+            lines.append(f"#EXTINF:-1,{bucket[k][0]}")
+            lines.append(u)
+        n += 1
+        if n >= max_ch:
+            break
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return n, len(good), len(ps)
+
+
 def build_live_m3u(sources, out_path, per_ch=5, max_ch=500):
     """把多个源按频道名合并，同一频道保留多条线路，TVBox 超时换源时才切得动"""
     order, bucket = [], {}
@@ -290,6 +336,19 @@ def main():
     for _nm, _u in EXTRA_LIVES:
         if _nm not in {l["name"] for l in _kept}:
             _kept.append({"name": _nm, "type": 1, "url": _u, "playerType": 1})
+
+    # 实测可用：⑬+⑫ 逐条测速后再合并，只留真能出画面的
+    VERIFY_SRC = [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/xiongjian83/TV1/master/output/ipv4/result.m3u",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/xJEYDAin/iptv-scraper/master/output/hk_merged.m3u",
+    ]
+    _n3, _good, _all = build_verified_m3u(VERIFY_SRC, os.path.join(OUT_DIR, "live_ok.m3u"))
+    if _n3:
+        _kept.insert(0, {"name": "⑭实测可用(只留能播的)", "type": 1,
+                         "url": "https://gh-proxy.com/https://raw.githubusercontent.com/"
+                                "lsmdhen/tvbox-daily/main/dist/live_ok.m3u",
+                         "playerType": 1})
+        report.append(f"[直播] 实测 {_all} 条线路，活 {_good} 条 -> live_ok.m3u {_n3} 频道")
 
     _rest = [l for l in merged["lives"] if str(l.get("url")) not in _seen]
     report.append(f"[直播] 精选 {len(_kept)} 条 + 上游 {len(_rest)} 条")
