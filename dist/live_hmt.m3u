@@ -29,6 +29,8 @@ http://70.39.201.210/gatt?id=gat%3A%3Anow-baogu-y
 http://70.39.201.210/gatt?id=gat%3A%3Anow-superstars-y
 #EXTINF:-1,now Chinese Drama Channel
 http://70.39.201.210/gatt?id=gat%3A%3Anow-chinese-drama
+#EXTINF:-1,Pearl
+http://27.41.251.17:1080/hls/568/index.m3u8
 #EXTINF:-1,Pet Club TV (1080p)
 https://petclub-samsungaus.amagi.tv/playlist.m3u8
 #EXTINF:-1,Phoenix Chinese Channel (720p)
